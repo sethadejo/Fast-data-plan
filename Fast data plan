@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#062b1d">
+<title>Fast Data Plan</title>
+<style>
+:root {
+  --bg:#061b14;
+  --panel:#0c2b20;
+  --lime:#b7f34a;
+  --white:#f5fff8;
+  --muted:#b4c9bc;
+  --line:#28513d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Arial,sans-serif;min-height:100vh
+}
+.wrap{max-width:900px;margin:auto;padding:20px 15px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.brand{font-size:21px;font-weight:bold}
+.brand span{color:var(--lime)}
+.tag{font-size:12px;color:var(--muted);margin-top:5px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:9px;color:var(--lime);font-size:12px}
+.hero,.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:20px;padding:22px;margin-bottom:16px
+}
+.hero{background:linear-gradient(135deg,#103a29,#0b281d)}
+h1{font-size:35px;margin:0 0 12px}
+h2{font-size:19px;margin-top:0}
+p{line-height:1.6;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.field{margin:13px 0}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
+input{
+ width:100%;padding:13px;border-radius:11px;
+ border:1px solid #39644c;background:#061b14;color:white;font-size:16px
+}
+button{
+ width:100%;padding:13px;border:0;border-radius:11px;
+ background:var(--lime);color:#102416;font-weight:bold;
+ font-size:15px;margin-top:10px;cursor:pointer
+}
+button.secondary{background:#1b4933;color:white;border:1px solid #39644c}
+.switch{display:flex;gap:8px;margin-bottom:15px}
+.switch button{margin:0}
+.network{
+ padding:15px;background:#103a29;border:1px solid var(--line);
+ border-radius:13px;text-align:center;font-weight:bold
+}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.notice{font-size:13px}
+.status{
+ padding:12px;border-radius:10px;background:#102f22;
+ border:1px solid var(--line);font-size:13px;margin-top:12px
+}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
+@media(max-width:480px){h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+ <div>
+  <div class="brand">FAST <span>DATA PLAN</span></div>
+  <div class="tag">Fast, Affordable, Reliable</div>
+ </div>
+ <div class="pill">NIGERIA · ₦ NGN</div>
+</header>
+
+<section class="hero">
+ <h1>Stay connected.<br><span style="color:#b7f34a">Spend less.</span></h1>
+ <p>Buy data and airtime with ease. Create an account or sign in to continue.</p>
+</section>
+
+<section id="auth" class="grid">
+ <div class="card">
+  <h2>Your account</h2>
+  <div class="switch">
+   <button id="signupTab">Create account</button>
+   <button id="loginTab" class="secondary">Sign in</button>
+  </div>
+
+  <form id="signupForm">
+   <div class="field">
+    <label>Full name</label>
+    <input id="fullName" required autocomplete="name">
+   </div>
+   <div class="field">
+    <label>Phone number</label>
+    <input id="phone" type="tel" required>
+   </div>
+   <div class="field">
+    <label>Email address</label>
+    <input id="signupEmail" type="email" required>
+   </div>
+   <div class="field">
+    <label>Password (at least 6 characters)</label>
+    <input id="signupPassword" type="password" minlength="6" required>
+   </div>
+   <button type="submit" id="signupBtn">Create account</button>
+  </form>
+
+  <form id="loginForm" class="hidden">
+   <div class="field">
+    <label>Email address</label>
+    <input id="loginEmail" type="email" required>
+   </div>
+   <div class="field">
+    <label>Password</label>
+    <input id="loginPassword" type="password" required>
+   </div>
+   <button type="submit" id="loginBtn">Sign in</button>
+  </form>
+
+  <div id="message" class="status hidden"></div>
+  <p class="notice">Never share your password or email verification code with anyone.</p>
+ </div>
+
+ <div class="card">
+  <h2>Our services</h2>
+  <div class="services">
+   <div class="network">📶 Data</div>
+   <div class="network">📱 Airtime</div>
+   <div class="network">MTN</div>
+   <div class="network">Airtel</div>
+   <div class="network">Glo</div>
+   <div class="network">9mobile</div>
+  </div>
+  <p class="notice">Payments, wallet funding and actual data delivery are not yet activated.</p>
+ </div>
+</section>
+
+<section id="dashboard" class="card hidden">
+ <h2>Welcome, <span id="userName" style="color:#b7f34a"></span>!</h2>
+ <p>Your account is signed in.</p>
+ <div class="services">
+  <div class="network">📶 Buy data<br>Coming soon</div>
+  <div class="network">📱 Buy airtime<br>Coming soon</div>
+  <div class="network">₦ Wallet<br>Not activated</div>
+  <div class="network">Transactions<br>Coming soon</div>
+ </div>
+ <button id="logoutBtn" class="secondary">Sign out</button>
+</section>
+
+<footer>Fast Data Plan · Secure account access · Demo services only</footer>
+</div>
+
+<script type="module">
+import { createClient } from
+'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL =
+'https://qeiuoofqgxcgkvvjozki.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_TSQlqWHF_lD85MkEIwMmvg_3MEiwu8h';
+
+const supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+function message(text){
+ $('message').textContent=text;
+ $('message').classList.remove('hidden');
+}
+
+function showLogin(){
+ $('signupForm').classList.add('hidden');
+ $('loginForm').classList.remove('hidden');
+ $('message').classList.add('hidden');
+ $('loginTab').classList.remove('secondary');
+ $('signupTab').classList.add('secondary');
+}
+
+function showSignup(){
+ $('loginForm').classList.add('hidden');
+ $('signupForm').classList.remove('hidden');
+ $('message').classList.add('hidden');
+ $('signupTab').classList.remove('secondary');
+ $('loginTab').classList.add('secondary');
+}
+
+function showDashboard(user){
+ $('auth').classList.add('hidden');
+ $('dashboard').classList.remove('hidden');
+ $('userName').textContent =
+ user.user_metadata?.full_name || user.email || 'Customer';
+}
+
+$('signupTab').addEventListener('click',showSignup);
+$('loginTab').addEventListener('click',showLogin);
+
+$('signupForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const btn=$('signupBtn');
+ btn.disabled=true;
+ btn.textContent='Please wait...';
+
+ const {data,error}=await supabase.auth.signUp({
+  email:$('signupEmail').value.trim(),
+  password:$('signupPassword').value,
+  options:{
+   data:{
+    full_name:$('fullName').value.trim(),
+    phone:$('phone').value.trim()
+   }
+  }
+ });
+
+ btn.disabled=false;
+ btn.textContent='Create account';
+
+ if(error){
+  message('Registration failed: '+error.message);
+  return;
+ }
+
+ if(data.session && data.user){
+  showDashboard(data.user);
+ }else{
+  message('Registration received! Check your email for a confirmation link, then sign in.');
+ }
+});
+
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const btn=$('loginBtn');
+ btn.disabled=true;
+ btn.textContent='Please wait...';
+
+ const {data,error}=await supabase.auth.signInWithPassword({
+  email:$('loginEmail').value.trim(),
+  password:$('loginPassword').value
+ });
+
+ btn.disabled=false;
+ btn.textContent='Sign in';
+
+ if(error){
+  message('Sign-in failed: '+error.message);
+  return;
+ }
+
+ showDashboard(data.user);
+});
+
+$('logoutBtn').addEventListener('click',async()=>{
+ const {error}=await supabase.auth.signOut();
+ if(error){
+  alert(error.message);
+  return;
+ }
+ $('dashboard').classList.add('hidden');
+ $('auth').classList.remove('hidden');
+ showLogin();
+});
+
+const {data:{session}}=await supabase.auth.getSession();
+if(session?.user) showDashboard(session.user);
+</script>
+</body>
+</html>
